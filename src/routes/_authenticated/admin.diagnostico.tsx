@@ -8,9 +8,9 @@ import { diagnosticsQuery } from '@/features/productivity/diagnostics.functions'
 import { detectorState } from '@/features/productivity/diagnostics';
 export const Route = createFileRoute('/_authenticated/admin/diagnostico')({
   head: () => ({ meta: [
-    { title: 'Diagnóstico de presença | Nexo RH' },
+    { title: 'Diagnóstico de presença | VitrineRH' },
     { name: 'description', content: 'Verifique a configuração de ingestão e os últimos sinais recebidos dos detectores.' },
-    { property: 'og:title', content: 'Diagnóstico de presença | Nexo RH' },
+    { property: 'og:title', content: 'Diagnóstico de presença | VitrineRH' },
     { property: 'og:description', content: 'Diagnóstico protegido da integração de presença, sem exposição de segredos.' },
     { property: 'og:type', content: 'website' },
     { name: 'twitter:card', content: 'summary_large_image' },

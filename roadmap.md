@@ -5,6 +5,9 @@
 - [x] Testes e verificação real com administrador temporário: cadastro, edição, exclusão e tempo.
 - [ ] Operação externa: aguarda publicação, segredo compartilhado e detector on-premises.
 - [ ] Acesso do proprietário: aguarda cadastro e confirmação do e-mail informado.
-- [x] Não implementar limite provisório de envios, conforme resposta.
-
+- [x] Limite de ingestão por IP e global no Postgres, com resposta 429 e falha aberta em erro de infraestrutura.
+- [x] Renomear toda a identidade visível para VitrineRH, sem alterar layout ou cores.
+- [x] Documentar o detector Python on-premises e seu exemplo de configuração.
+- [x] Testes, verificação de tipos, teste transacional do banco e conferência visual concluídos.
 - [x] Diagnóstico protegido: configuração de segredo e sinais recebidos; testes com conta temporária e mesa removidas.
+- [x] CI no GitHub: type check e build em todo pull request para main; scripts verificados localmente.

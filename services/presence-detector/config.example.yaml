@@ -1,0 +1,25 @@
+# Exemplo local: substitua o domínio, o segredo e os dados das câmeras.
+# Este arquivo não contém credenciais reais e não é usado pelo deploy do VitrineRH.
+ingest_url: "https://SEU-DOMINIO/api/public/productivity-ingest"
+presence_secret: "SUBSTITUA_PELO_PRESENCE_INGEST_SECRET"
+hmac_secret: "" # Opcional; preencha somente se PRESENCE_HMAC_SECRET estiver configurado no servidor.
+
+sample_interval_seconds: 15
+batch_flush_seconds: 30
+
+cameras:
+  - workstation_id: "00000000-0000-4000-8000-000000000001"
+    rtsp_url: "rtsp://usuario:senha@camera-01.local:554/stream"
+    # Região de interesse normalizada: origem no canto superior esquerdo.
+    roi:
+      x: 0.20
+      y: 0.10
+      width: 0.60
+      height: 0.80
+  - workstation_id: "00000000-0000-4000-8000-000000000002"
+    rtsp_url: "rtsp://usuario:senha@camera-02.local:554/stream"
+    roi:
+      x: 0.10
+      y: 0.15
+      width: 0.75
+      height: 0.70

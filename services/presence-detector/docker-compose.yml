@@ -1,0 +1,19 @@
+services:
+  detector:
+    build: .
+    image: vitrinerh/presence-detector:latest
+    restart: unless-stopped
+    # Em Linux, host networking facilita o acesso as cameras RTSP na LAN.
+    # Em Docker Desktop (Mac/Windows) remova 'network_mode' e garanta rota ate as cameras.
+    network_mode: host
+    environment:
+      - CONFIG_PATH=/config/config.yaml
+      - LOG_LEVEL=INFO
+      # Alternativa aos campos do YAML (os env sobrescrevem o arquivo):
+      # - INGEST_URL=https://SEU-DOMINIO/api/public/productivity-ingest
+      # - PRESENCE_INGEST_SECRET=...
+      # - PRESENCE_HMAC_SECRET=...
+    volumes:
+      - ./config.yaml:/config/config.yaml:ro
+    # Descomente para rodar sem enviar (apenas loga a deteccao):
+    # command: ["--dry-run"]

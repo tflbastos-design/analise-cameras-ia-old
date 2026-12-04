@@ -1,4 +1,4 @@
-# Produtividade por câmera
+# VitrineRH — Produtividade por câmera
 
 Módulo administrativo de RH construído com React, TypeScript, Tailwind, shadcn/ui, TanStack Start e Lovable Cloud. Não recebe nem armazena imagens, URLs RTSP ou vídeos.
 
@@ -13,7 +13,7 @@ O e-mail informado pelo proprietário está reservado em `productivity_admin_inv
 
 ## Detecção externa e ingestão
 
-O detector Python (RTSP + YOLO/OpenCV) **não faz parte deste projeto**. Roda on-premises, perto das câmeras. A integração envia somente JSON:
+O detector Python (RTSP + YOLO/OpenCV) **não faz parte do deploy deste projeto**. Roda on-premises, perto das câmeras. Seu protocolo e um exemplo de configuração estão em `services/presence-detector/`. A integração envia somente JSON:
 
 ```json
 {"samples":[{"workstation_id":"UUID_DA_MESA","present":true,"ts":"2026-12-04T16:00:00Z"}]}
@@ -29,12 +29,14 @@ Cabeçalhos:
 Segredos (Configurações → Segredos; jamais em arquivos versionados):
 - **PRESENCE_INGEST_SECRET**: obrigatório, compartilhado com o detector. Sem ele o endpoint retorna 503 e não escreve dados.
 - **PRESENCE_HMAC_SECRET**: opcional, também compartilhado. Quando configurado, a assinatura passa a ser obrigatória.
+- **PRESENCE_RATELIMIT_PER_IP**: opcional, padrão 120 requisições por IP em 60 segundos.
+- **PRESENCE_RATELIMIT_GLOBAL**: opcional, padrão 2000 requisições globais em 60 segundos.
 
 HMAC: `x-presence-timestamp` é Unix time inteiro em segundos. `x-presence-signature` é hexadecimal de HMAC-SHA256 sobre `${timestamp}.${rawBody}`, com tolerância de 300 segundos. O detector deve assinar exatamente os bytes do JSON que envia. O segredo e a assinatura são comparados em tempo constante. Amostras repetidas e fora de ordem são ignoradas pelo RPC, impedindo dupla contagem; a assinatura tem janela temporal, não um registro global de nonces.
 
 Máximo 500 amostras por requisição e 150 KB de corpo; UUID, booleano e timestamps ISO são validados, campos extras (inclusive imagens) são recusados. Amostras até 30 segundos no futuro são toleradas; acima disso são recusadas. O endpoint ordena amostras pelo tempo antes de aplicar. Retorna `accepted` e `failed_indices` (índices originais); status 207 indica falhas parciais. `accepted` inclui duplicatas ignoradas idempotentemente. Reenvio do lote é seguro quanto ao tempo; lotes antigos após amostras mais novas são ignorados e não reconstroem o histórico.
 
-**Não foi implementado rate limiting por IP/global**, conforme escolha do proprietário. Não há primitiva padrão no backend; não apresentar essa integração como protegida contra excesso de requisições.
+O limite de ingestão usa janelas fixas de 60 segundos no Postgres e é aplicado após validar `x-presence-secret`, antes de ler o corpo. O primeiro IP de `x-forwarded-for` (ou `x-real-ip`, com `unknown` como fallback) é reduzido a um hash SHA-256; o IP cru não é armazenado. O limite por IP é verificado antes do global. Ao estourar qualquer limite, a resposta é HTTP 429 com `Retry-After: 60` e `{ "error": "Rate limit exceeded" }`. Uma falha de infraestrutura no próprio controle de limite é registrada e não bloqueia a ingestão (fail-open).
 
 ## Acúmulo e segurança
 
@@ -55,7 +57,7 @@ O aviso LGPD é informativo: não constitui certificação. A organização é r
 - Migrações em `drizzle/migrations/`, gerenciadas pelo Lovable.
 - Recepção HTTP e expurgo em `src/routes/api/public/`.
 - Consultas e módulos em `src/features/productivity/`.
-- Testes: `bunx vitest run src/features/productivity/domain.test.ts src/test/app-routing.test.tsx --maxWorkers=2`.
+- Testes: `bunx vitest run src/features/productivity/*.test.ts src/test/app-routing.test.tsx --maxWorkers=2`; verificação de tipos: `bun run typecheck`.
 - Testes PostgreSQL transacionais em `db/tests/productivity.sql`; usam apenas uma mesa temporária e rollback.
 - Verificação contínua: `.github/workflows/ci.yml` executa `bun run typecheck` e `bun run build` em todo pull request para `main`. Nenhum segredo é necessário: a build não usa as chaves do backend.
 

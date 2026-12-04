@@ -83,10 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Nexo RH | Gestão de pessoas" },
+      { title: "VitrineRH | Gestão de pessoas" },
       { name: "description", content: "Monitoramento responsável de presença e produtividade para equipes." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Nexo RH | Gestão de pessoas" },
+      { property: "og:title", content: "VitrineRH | Gestão de pessoas" },
       { property: "og:description", content: "Monitoramento responsável de presença e produtividade para equipes." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -36,3 +36,7 @@ use the editor.
 - Shared pure domain rules and server-only signature verification are separately testable; demo changes stay in React state and are never saved as real records.
 
 - Diagnostics are authenticated and role-scoped, expose only boolean secret configuration, and infer detector delivery from persisted telemetry without synthetic ingestion or returning secret-derived details.
+- Fixed-window ingestion throttles use the service-role-only Postgres RPC before body parsing, hash client IPs, and fail open on limiter infrastructure errors; `services/presence-detector/` only documents the external on-premises service and is never deployed with the app.
+
+## Continuous integration
+- Every pull request to `main` runs `bun run typecheck` and `bun run build` through `.github/workflows/ci.yml`; keep both passing and keep `bun.lock` in sync with `package.json`.

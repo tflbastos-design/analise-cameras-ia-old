@@ -22,6 +22,13 @@
       "when": 1796403146688,
       "tag": "0002_productivity_telemetry_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796403982903,
+      "tag": "0003_productivity_rate_limits",
+      "breakpoints": true
     }
   ]
 }

@@ -126,6 +126,25 @@ export type Database = {
           },
         ]
       }
+      productivity_rate_limits: {
+        Row: {
+          bucket: string
+          count: number
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          bucket: string
+          count?: number
+          window_start: string
+        }
+        Update: {
+          bucket?: string
+          count?: number
+          window_start?: string
+        }
+        Relationships: []
+      }
       productivity_workstations: {
         Row: {
           assigned_name: string
@@ -215,6 +234,10 @@ export type Database = {
           p_events_days?: number
         }
         Returns: Json
+      }
+      productivity_rate_limit_hit: {
+        Args: { _bucket: string; _limit: number; _window_seconds: number }
+        Returns: boolean
       }
     }
     Enums: {

@@ -1,0 +1,6 @@
+# torch (CPU) e instalado separadamente no Dockerfile pelo indice oficial.
+ultralytics==8.3.0
+opencv-python-headless==4.10.0.84
+requests==2.32.3
+PyYAML==6.0.2
+tzdata==2024.2
