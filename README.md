@@ -57,5 +57,6 @@ O aviso LGPD é informativo: não constitui certificação. A organização é r
 - Consultas e módulos em `src/features/productivity/`.
 - Testes: `bunx vitest run src/features/productivity/domain.test.ts src/test/app-routing.test.tsx --maxWorkers=2`.
 - Testes PostgreSQL transacionais em `db/tests/productivity.sql`; usam apenas uma mesa temporária e rollback.
+- Verificação contínua: `.github/workflows/ci.yml` executa `bun run typecheck` e `bun run build` em todo pull request para `main`. Nenhum segredo é necessário: a build não usa as chaves do backend.
 
 O serviço Python, as câmeras e o segredo compartilhado não estão configurados por este projeto. Antes de operação real, publicar, configurar segredos no projeto e no detector, cadastrar mesas e testar as amostras de ponta a ponta.
