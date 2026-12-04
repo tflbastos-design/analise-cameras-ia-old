@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796402585024,
+      "tag": "0000_productivity_presence",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796402611134,
+      "tag": "0001_productivity_admin_bootstrap",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796403146688,
+      "tag": "0002_productivity_telemetry_grants",
+      "breakpoints": true
+    }
+  ]
+}

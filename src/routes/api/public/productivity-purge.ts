@@ -1,0 +1,3 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { authenticateCronRequest } from '@/integrations/supabase/cron-auth';
+export const Route=createFileRoute('/api/public/productivity-purge')({server:{handlers:{POST:async({request})=>{const failure=await authenticateCronRequest(request);if(failure)return failure;const {supabaseAdmin}=await import('@/integrations/supabase/client.server');const {data,error}=await supabaseAdmin.rpc('productivity_purge',{p_events_days:90,p_daily_days:365,p_dry_run:false});if(error)return Response.json({error:'Purge failed'},{status:500});return Response.json(data);}}}});

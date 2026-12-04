@@ -1,0 +1,18 @@
+{
+  "id": "734c5017-5653-469e-8177-255076ce0f21",
+  "prevId": "c3eb783e-3e8b-4b27-a0f3-014a6d0c486a",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {},
+  "enums": {},
+  "schemas": {},
+  "views": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
